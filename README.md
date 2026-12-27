@@ -7,7 +7,7 @@
 ![OpenCode](https://img.shields.io/badge/OpenCode-demo_passed-267054)
 ![MIT](https://img.shields.io/badge/license-MIT-5A4678)
 
-Six tools for checking data, setup instructions, upgrades, bug reports and decisions. Every skill includes a working example, local scripts and tests. Open a skill below for its demo commands.
+Six Agent Skills for CSV reconciliation, SQL metric debugging, README testing, TypeScript dependency upgrades, Python bug reproduction and meeting decision logs. Every skill includes a working example, local scripts and tests. Open a skill below for its demo commands.
 
 | Skill | Runtime | Try asking | Sample finding |
 | --- | --- | --- | --- |
