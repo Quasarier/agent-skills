@@ -2,8 +2,9 @@
 
 [![Tests](https://github.com/Quasarier/agent-skills/actions/workflows/test.yml/badge.svg)](https://github.com/Quasarier/agent-skills/actions/workflows/test.yml)
 ![Agent Skills](https://img.shields.io/badge/Agent_Skills-SKILL.md-275D51)
-![Codex](https://img.shields.io/badge/Codex-output_checked-285D88)
-![Copilot](https://img.shields.io/badge/Copilot-skill_loaded-285D88)
+![Codex](https://img.shields.io/badge/Codex-demo_passed-267054)
+![Copilot](https://img.shields.io/badge/Copilot_CLI-demo_passed-267054)
+![OpenCode](https://img.shields.io/badge/OpenCode-demo_passed-267054)
 ![MIT](https://img.shields.io/badge/license-MIT-5A4678)
 
 Six tools for checking data, setup instructions, upgrades, bug reports and decisions. Every skill includes a working example, local scripts and tests. Open a skill below for its demo commands.
@@ -39,7 +40,29 @@ For the upgrade scanner, run `npm ci --ignore-scripts` inside its installed fold
 
 ## Compatibility
 
-The Windows installation test used the four agent targets above. Codex interpreted the six example outputs with the instructions supplied directly. Copilot CLI discovered and loaded all six skills and interpreted the same six outputs correctly. The helpers ran separately because both CLIs restricted shell execution. Claude Code and OpenCode are installation targets only. Autonomous selection and execution across all clients are unverified.
+Each agent received six requests naming the installed skills. For a pass, the agent had to read or load the instructions, invoke the real helper on the project fixtures, and return the expected finding. The Windows runs used Python 3.12 and Node.js 24. The tests cover explicit invocation. Automatic routing from an unnamed task is a separate check.
+
+| Demo | Codex CLI 0.180.0 | Copilot CLI 1.0.91 | OpenCode 2.2.5 | Claude Code |
+| --- | --- | --- | --- | --- |
+| CSV offsets | Pass | Pass | Pass | Pending |
+| Broken and corrected README | Pass | Pass | Pass | Pending |
+| TypeScript call aliases | Pass | Pass | Pass | Pending |
+| SQL contribution deltas | Pass | Pass | Pass | Pending |
+| Reduced cart reproduction | Pass | Pass | Pass | Pending |
+| April 8 decision snapshot | Pass | Pass | Pass | Pending |
+
+Claude Code installation was checked. Runtime verification requires a signed-in session. OpenCode used its free DeepSeek Flash model. For Codex CLI on Windows, the standalone npm CLI with workspace-write and automatic approval review completed the demos. Copilot CLI required permission to run the Python and Node helpers.
+
+### Reproduce the checks
+
+Install the skills above in a fresh project. Install the upgrade scanner dependency and build sample.db from the metric-drift fixtures. Run the demo prompts in the table at the top, explicitly naming each skill. Use the bundled examples and authorize project execution only for the trusted samples.
+
+- CSV totals both equal 60. The changes for 001 and 002 cancel.
+- The missing-build quickstart fails on line 6. Replaying fixed.md prints Demo ready.
+- The removed send export has four calls. The scanner reports their exact local spellings as deliver, post, send and sdk.send. All three agents repeated this check after the alias fix.
+- The two SQL deltas are +800 and +450 cents.
+- The cart case reduces to --subtotal 50 and prints 55.
+- The April 8 snapshot disputes D2 because seven days conflicts with the approved 30 days.
 
 The skill-specific runtimes in the table apply to manual installs too. Python helpers use the standard library. The TypeScript scanner uses a pinned npm dependency. Quickstart replay and bug reproduction execute code with your permissions only when explicitly enabled. Use trusted samples or an isolated environment.
 
