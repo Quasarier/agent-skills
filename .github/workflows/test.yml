@@ -1,0 +1,32 @@
+name: Collection tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -s tests
+        working-directory: skills/csv-reconcile
+      - run: python -m unittest discover -s tests
+        working-directory: skills/decision-trace
+      - run: python -m unittest discover -s tests
+        working-directory: skills/metric-drift
+      - run: python -m unittest discover -s tests
+        working-directory: skills/issue-to-repro
+      - run: node --test tests/check.test.mjs
+        working-directory: skills/quickstart-check
+      - run: npm ci --ignore-scripts
+        working-directory: skills/upgrade-impact
+      - run: npm test
+        working-directory: skills/upgrade-impact
